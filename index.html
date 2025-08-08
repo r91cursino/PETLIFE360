@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PETLIFE360 - Visualização do SaaS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* bg-slate-50 */
+        }
+        .main-content {
+            transition: margin-left 0.3s ease-in-out;
+        }
+        .sidebar {
+            transition: transform 0.3s ease-in-out;
+        }
+        .sidebar-closed {
+            transform: translateX(-100% );
+        }
+        .prose {
+            max-width: 65ch;
+            color: #334155;
+        }
+        .prose h1 { font-size: 2.25rem; font-weight: 800; margin-bottom: 1rem; }
+        .prose h2 { font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem; }
+        .prose p { margin-bottom: 1.25em; line-height: 1.75; }
+        .prose a { color: #2563eb; text-decoration: underline; }
+        .prose ul { list-style-type: disc; padding-left: 1.5rem; }
+        .prose li { margin-bottom: 0.5em; }
+        .nav-link.active {
+            background-color: #e0f2fe; /* bg-sky-100 */
+            color: #0284c7; /* text-sky-700 */
+            font-weight: 600;
+        }
+        .nav-link.active i {
+            color: #0284c7; /* text-sky-700 */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Container Principal da Aplicação -->
+    <div id="app-container">
+        <!-- Tela de Login (Visível por padrão) -->
+        <div id="login-page">
+            <div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-sky-50 to-indigo-100 p-4">
+                <div class="w-full max-w-md bg-white rounded-2xl shadow-xl p-8">
+                    <div class="text-center mb-8">
+                        <div class="inline-block p-3 bg-sky-600 rounded-full mb-4">
+                            <i class="fas fa-paw text-white text-2xl"></i>
+                        </div>
+                        <h1 class="text-3xl font-bold text-gray-800">Bem-vindo ao PETLIFE360</h1>
+                        <p class="text-gray-500 mt-2">Tudo para o seu pet em um só lugar.</p>
+                    </div>
+                    <form onsubmit="event.preventDefault(); showDashboard();">
+                        <div class="mb-4">
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input type="email" id="email" value="dono.do.pet@email.com" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-sky-500 focus:border-sky-500" required>
+                        </div>
+                        <div class="mb-6">
+                            <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Senha</label>
+                            <input type="password" id="password" value="senha123" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-sky-500 focus:border-sky-500" required>
+                        </div>
+                        <button type="submit" class="w-full bg-sky-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-sky-700 transition-colors">
+                            Entrar no Painel
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Painel Principal do SaaS (Inicialmente oculto) -->
+        <div id="dashboard-layout" class="hidden">
+            <!-- Sidebar (Menu Lateral) -->
+            <aside id="sidebar" class="sidebar fixed top-0 left-0 h-full w-64 bg-white shadow-lg z-40">
+                <div class="flex flex-col h-full">
+                    <!-- Logo e Nome -->
+                    <div class="flex items-center justify-center h-20 border-b">
+                        <div class="p-2 bg-sky-600 rounded-full">
+                            <i class="fas fa-paw text-white"></i>
+                        </div>
+                        <h1 class="text-xl font-bold ml-3 text-gray-800">PETLIFE360</h1>
+                    </div>
+                    <!-- Itens de Navegação -->
+                    <nav class="flex-grow p-4 space-y-2">
+                        <a href="#dashboard" class="nav-link flex items-center px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                            <i class="fas fa-tachometer-alt w-6"></i><span class="ml-3">Painel</span>
+                        </a>
+                        <a href="#pets" class="nav-link flex items-center px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                            <i class="fas fa-dog w-6"></i><span class="ml-3">Meus Pets</span>
+                        </a>
+                        <a href="#appointments" class="nav-link flex items-center px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                            <i class="fas fa-calendar-check w-6"></i><span class="ml-3">Agendamentos</span>
+                        </a>
+                        <a href="#services" class="nav-link flex items-center px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                            <i class="fas fa-store w-6"></i><span class="ml-3">Serviços Próximos</span>
+                        </a>
+                        <a href="#community" class="nav-link flex items-center px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                            <i class="fas fa-users w-6"></i><span class="ml-3">Comunidade</span>
+                        </a>
+                        <a href="#blog" class="nav-link flex items-center px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                            <i class="fas fa-newspaper w-6"></i><span class="ml-3">Blog</span>
+                        </a>
+                        <a href="#search" class="nav-link flex items-center px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                            <i class="fas fa-search w-6"></i><span class="ml-3">Pesquisar</span>
+                        </a>
+                    </nav>
+                    <!-- Perfil do Usuário -->
+                    <div class="p-4 border-t">
+                        <div class="flex items-center">
+                            <img src="https://i.pravatar.cc/40?u=dono.do.pet@email.com" alt="Avatar" class="w-10 h-10 rounded-full">
+                            <div class="ml-3">
+                                <p class="font-semibold text-gray-800">Dono do Pet</p>
+                                <a href="#" onclick="showLoginPage( )" class="text-sm text-red-500 hover:underline">Sair</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Conteúdo Principal -->
+            <main id="main-content" class="main-content md:ml-64 p-4 md:p-8">
+                <!-- Header do Conteúdo -->
+                <header class="flex justify-between items-center mb-8">
+                    <div>
+                        <h2 id="page-title" class="text-3xl font-bold text-gray-800"></h2>
+                        <p id="page-subtitle" class="text-gray-500"></p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button class="text-gray-500 hover:text-gray-800"><i class="fas fa-bell"></i></button>
+                        <button class="bg-sky-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-sky-700 transition-colors">
+                            <i class="fas fa-plus mr-2"></i>Novo Agendamento
+                        </button>
+                    </div>
+                </header>
+
+                <!-- Seções de Conteúdo (Telas) -->
+                <div id="dashboard-content" class="page-content">
+                    <!-- Conteúdo do Painel -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- Coluna Principal -->
+                        <div class="lg:col-span-2 space-y-8">
+                            <!-- Meus Pets -->
+                            <div class="bg-white p-6 rounded-xl shadow-md">
+                                <h3 class="text-xl font-bold text-gray-800 mb-4">Meus Pets</h3>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <!-- Card do Pet 1 -->
+                                    <div class="flex items-center p-4 border rounded-lg">
+                                        <img src="https://placedog.net/100/100?id=1" class="w-16 h-16 rounded-full object-cover mr-4">
+                                        <div>
+                                            <h4 class="font-bold">Max</h4>
+                                            <p class="text-sm text-gray-500">Golden Retriever</p>
+                                        </div>
+                                    </div>
+                                    <!-- Card do Pet 2 -->
+                                    <div class="flex items-center p-4 border rounded-lg">
+                                        <img src="https://placekitten.com/100/100" class="w-16 h-16 rounded-full object-cover mr-4">
+                                        <div>
+                                            <h4 class="font-bold">Luna</h4>
+                                            <p class="text-sm text-gray-500">Siamês</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Próximos Agendamentos -->
+                            <div class="bg-white p-6 rounded-xl shadow-md">
+                                <h3 class="text-xl font-bold text-gray-800 mb-4">Próximos Agendamentos</h3>
+                                <div class="space-y-4">
+                                    <div class="flex items-center p-4 bg-sky-50 rounded-lg">
+                                        <div class="p-3 bg-sky-200 rounded-full mr-4"><i class="fas fa-syringe text-sky-600"></i></div>
+                                        <div>
+                                            <p class="font-semibold">Vacina Anual (Max )</p>
+                                            <p class="text-sm text-gray-500">Amanhã, 10:00 - Clínica VetCare</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center p-4 bg-green-50 rounded-lg">
+                                        <div class="p-3 bg-green-200 rounded-full mr-4"><i class="fas fa-bath text-green-600"></i></div>
+                                        <div>
+                                            <p class="font-semibold">Banho e Tosa (Luna)</p>
+                                            <p class="text-sm text-gray-500">Sábado, 14:00 - PetShop Estilo</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Coluna Lateral -->
+                        <div class="space-y-8">
+                            <!-- Lembretes de Saúde -->
+                            <div class="bg-white p-6 rounded-xl shadow-md">
+                                <h3 class="text-xl font-bold text-gray-800 mb-4">Lembretes de Saúde</h3>
+                                <div class="space-y-3">
+                                    <p class="text-gray-700"><i class="fas fa-pills text-red-500 mr-2"></i>Vermífugo do Max - Daqui a 5 dias</p>
+                                    <p class="text-gray-700"><i class="fas fa-pills text-red-500 mr-2"></i>Antipulgas da Luna - Daqui a 12 dias</p>
+                                </div>
+                            </div>
+                            <!-- Dica do Dia (Blog) -->
+                            <div class="bg-yellow-100 p-6 rounded-xl border border-yellow-300">
+                                <h3 class="text-xl font-bold text-yellow-800 mb-2"><i class="fas fa-lightbulb mr-2"></i>Dica do Dia</h3>
+                                <p class="text-yellow-700">Passeios diários ajudam a manter a saúde mental e física do seu cão. Tente variar a rota para novos cheiros e estímulos!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="pets-content" class="page-content hidden">
+                    <!-- Conteúdo da Página Meus Pets -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Card Detalhado do Pet 1 -->
+                        <div class="bg-white rounded-xl shadow-md p-6">
+                            <div class="flex items-center mb-4">
+                                <img src="https://placedog.net/120/120?id=1" class="w-24 h-24 rounded-full object-cover mr-6">
+                                <div>
+                                    <h3 class="text-2xl font-bold">Max</h3>
+                                    <p class="text-gray-600">Golden Retriever, 5 anos</p>
+                                    <div class="mt-2 space-x-2">
+                                        <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Macho</span>
+                                        <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Vacinado</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <h4 class="font-bold mb-2">Painel de Fotos</h4>
+                            <div class="grid grid-cols-4 gap-2 mb-4">
+                                <img src="https://placedog.net/150/150?id=2" class="rounded-lg object-cover w-full h-20">
+                                <img src="https://placedog.net/150/150?id=3" class="rounded-lg object-cover w-full h-20">
+                                <img src="https://placedog.net/150/150?id=4" class="rounded-lg object-cover w-full h-20">
+                                <div class="rounded-lg bg-gray-200 flex items-center justify-center text-gray-500">+12</div>
+                            </div>
+                            <button class="w-full bg-gray-200 text-gray-800 py-2 rounded-lg hover:bg-gray-300">Ver Perfil Completo</button>
+                        </div>
+                        <!-- Card Detalhado do Pet 2 -->
+                        <div class="bg-white rounded-xl shadow-md p-6">
+                            <div class="flex items-center mb-4">
+                                <img src="https://placekitten.com/120/120" class="w-24 h-24 rounded-full object-cover mr-6">
+                                <div>
+                                    <h3 class="text-2xl font-bold">Luna</h3>
+                                    <p class="text-gray-600">Siamês, 2 anos</p>
+                                    <div class="mt-2 space-x-2">
+                                        <span class="bg-pink-100 text-pink-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Fêmea</span>
+                                        <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Vacinada</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <h4 class="font-bold mb-2">Painel de Fotos</h4>
+                            <div class="grid grid-cols-4 gap-2 mb-4">
+                                <img src="https://placekitten.com/150/150?id=2" class="rounded-lg object-cover w-full h-20">
+                                <img src="https://placekitten.com/150/150?id=3" class="rounded-lg object-cover w-full h-20">
+                                <img src="https://placekitten.com/150/150?id=4" class="rounded-lg object-cover w-full h-20">
+                                <div class="rounded-lg bg-gray-200 flex items-center justify-center text-gray-500">+5</div>
+                            </div>
+                            <button class="w-full bg-gray-200 text-gray-800 py-2 rounded-lg hover:bg-gray-300">Ver Perfil Completo</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="blog-content" class="page-content hidden">
+                    <!-- Conteúdo da Página do Blog -->
+                    <div class="prose bg-white p-8 rounded-xl shadow-md">
+                        <h1>10 Dicas Essenciais para Cuidar do seu Filhote</h1>
+                        <p class="text-gray-500">Por Dr. Ricardo Cursino, em 08 de Agosto de 2025</p>
+                        <img src="https://placedog.net/800/400?id=10" class="rounded-xl my-8 shadow-lg">
+                        
+                        <h2>1. Alimentação de Qualidade</h2>
+                        <p>A base para uma vida saudável começa com a nutrição. Opte por rações de alta qualidade, específicas para a idade e o porte do seu filhote. Evite dar restos de comida humana, pois muitos alimentos são tóxicos para os cães.</p>
+                        
+                        <h2>2. Vacinação e Vermifugação em Dia</h2>
+                        <p>Siga rigorosamente o calendário de vacinação e vermifugação recomendado pelo seu veterinário. Isso é crucial para proteger seu filhote de doenças graves e, muitas vezes, fatais.</p>
+                        
+                        <h2>3. Socialização Precoce</h2>
+                        <p>Entre 3 e 16 semanas de vida, os filhotes estão em uma janela de socialização. Exponha-o de forma positiva e segura a diferentes pessoas, animais, sons e ambientes. Um cão bem socializado tende a ser mais equilibrado e menos medroso ou agressivo na vida adulta.</p>
+                    </div>
+                </div>
+                
+                <!-- Outras páginas podem ser adicionadas aqui seguindo o mesmo padrão -->
+                <div id="appointments-content" class="page-content hidden"><p class="text-center text-gray-500">Conteúdo da página de Agendamentos.</p></div>
+                <div id="services-content" class="page-content hidden"><p class="text-center text-gray-500">Conteúdo da página de Serviços Próximos.</p></div>
+                <div id="community-content" class="page-content hidden"><p class="text-center text-gray-500">Conteúdo da página da Comunidade.</p></div>
+                <div id="search-content" class="page-content hidden"><p class="text-center text-gray-500">Conteúdo da página de Pesquisa.</p></div>
+
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Lógica para a navegação e exibição de conteúdo
+        const loginPage = document.getElementById('login-page' );
+        const dashboardLayout = document.getElementById('dashboard-layout');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pageContents = document.querySelectorAll('.page-content');
+        const pageTitle = document.getElementById('page-title');
+        const pageSubtitle = document.getElementById('page-subtitle');
+
+        const pageInfo = {
+            'dashboard': { title: 'Painel', subtitle: 'Bem-vindo de volta, Dono do Pet!' },
+            'pets': { title: 'Meus Pets', subtitle: 'Gerencie as informações dos seus companheiros.' },
+            'appointments': { title: 'Agendamentos', subtitle: 'Visualize e gerencie seus compromissos.' },
+            'services': { title: 'Serviços Próximos', subtitle: 'Encontre os melhores
